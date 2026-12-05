@@ -8,7 +8,11 @@ This project reuses the **design** of [GQHSM](https://github.com/Super-Genius/GQ
 
 The library will support hierarchical states, deterministic guarded transitions, entry/exit actions, timers, history, events, and state snapshots. It must remain independent of application-specific storage, network, UI, and business rules.
 
-See [the roadmap](.planning/ROADMAP.md) and [model contract](docs/JSON-MODEL.md) on the `develop` branch for current work. The first development branch contains a minimal runnable executor and tests.
+See [the roadmap](.planning/ROADMAP.md), [existing implementations audit](docs/IMPLEMENTATION-AUDIT.md), and [model contract](docs/JSON-MODEL.md) on the `develop` branch for current work. The develop branch contains a minimal executor and five GoogleTest/CTest suites. All 90 cases pass in local Linux target builds under ASan/UBSan; full platform bootstrap and cross-platform CI remain unverified. See [JSON compatibility](docs/JSON-COMPATIBILITY.md) for loading the existing GNUS-NEO-SWARM model through `Model::ParseCompatible`.
+
+## Testing
+
+See [the test plan and commands](docs/TESTING.md). Tests cover valid and invalid models, transition rules, callback failure, full payment-like workflows and deterministic event replay. Run with CTest from the standard cmaketemplate platform build directories.
 
 ## Principles
 
@@ -21,4 +25,4 @@ See [the roadmap](.planning/ROADMAP.md) and [model contract](docs/JSON-MODEL.md)
 
 ## Source and licensing
 
-The earlier implementations are references, not dependencies. Do not copy source from either project until the provenance and distribution terms of the relevant files have been reviewed. The original GQHSM-CPP implementation uses the **MIT License** (see [LICENSE](LICENSE)). Referenced sources remain subject to their own licenses; reuse requires a provenance and license review.
+The earlier implementations are references, not dependencies. Do not copy source from either project until the provenance and distribution terms of the relevant files have been reviewed. GQHSM-CPP's original implementation is released under the **MIT License** (see [LICENSE](LICENSE)). Referenced projects remain subject to their own licenses; importing any existing source requires a separate license and provenance review.
